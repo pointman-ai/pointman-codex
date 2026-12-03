@@ -17,7 +17,8 @@ pointman add codex
 - **Yours stays yours:** a Codex CLI you installed yourself (Homebrew, npm, nix) counts as installed and comes
   first. `pointman add` leaves it as it is, `pointman upgrade` doesn't touch it, and `pointman remove` never
   takes it away.
-- **Signing in:** sign Codex in once on each machine (`codex login`). `pointman health` and the apps'
+- **Signing in:** sign Codex in once on each machine: `/codex add` in the app opens a terminal there
+  running `codex login` (`pointman codex add` in a terminal on the machine). `pointman health` and the apps'
   Machines page say when one is signed out.
 - **Spawning:** a node runs agents on any harness it has, so with Codex there, `/spawn <name> codex [machine]
   [~/folder]` in a thread starts an agent on it. Spawning on a machine without it is refused at once, with the

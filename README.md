@@ -17,8 +17,10 @@ pointman add codex
 - **Yours stays yours:** a Codex CLI you installed yourself (Homebrew, npm, nix) counts as installed and comes
   first. `pointman add` leaves it as it is, `pointman upgrade` doesn't touch it, and `pointman remove` never
   takes it away.
-- **Signing in:** sign Codex in once on each machine: `/codex add` in the app opens a terminal there
-  running `codex login` (`pointman codex add` in a terminal on the machine). `pointman health` and the apps'
+- **Signing in:** sign Codex in once on each machine: `/codex add <machine>` runs
+  `codex login --device-auth` there and posts its link and one-time code in the channel; open the link on any
+  device, enter the code, and the same post says when it's signed in (`pointman codex add` in a terminal on the
+  machine does the same). No browser is needed on the machine. `pointman health` and the apps'
   Machines page say when one is signed out.
 - **Spawning:** a node runs agents on any harness it has, so with Codex there, `/spawn <name> codex [machine]
   [~/folder]` in a thread starts an agent on it. Spawning on a machine without it is refused at once, with the
@@ -53,7 +55,7 @@ repo = "openai/codex"
 asset = "codex-{triple}.tar.gz"
 
 [harness.sign_in]
-how = "codex login"
+how = "codex login --device-auth"
 check = ["login", "status"]
 
 [harness.mcp]

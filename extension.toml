@@ -6,8 +6,8 @@
 [extension]
 id = "codex"
 name = "Codex CLI"
-version = "0.3.2"
-node = ">=0.6.2,<1"           # [harness.sign_in] args: older nodes refuse it
+version = "0.4.0"
+node = ">=0.6.5,<1"           # [harness.sign_in] device: older nodes refuse it
 publisher = "aurelio"
 summary = "OpenAI's coding agent: agents spawned as codex run on it."
 
@@ -24,9 +24,10 @@ repo = "openai/codex"
 asset = "codex-{triple}.tar.gz"
 
 [harness.sign_in]
-how = "codex login"
+how = "codex login --device-auth"           # a link and a code: no browser needed on the machine
 check = ["login", "status"]
-args = ["login"]                            # `/codex add` in the app, `pointman codex add` on the machine
+args = ["login", "--device-auth"]           # `pointman codex add` on the machine
+device = ["login", "--device-auth"]         # `/codex add`: its link and code are posted in the channel, no terminal
 
 [harness.mcp]
 via = "config-file"                         # its servers in config.toml, in each agent's home

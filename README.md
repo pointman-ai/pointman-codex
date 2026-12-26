@@ -37,7 +37,17 @@ pointman add codex
 
 ## Commands and settings
 
-None. Codex keeps its own settings (`~/.codex/config.toml`), as it does outside Pointman.
+`/codex image a lighthouse at dusk, oil painting` makes a picture and posts it back; `file=pointman://asset/<id>` edits
+one of the board's, and `shape=square`, `landscape` or `portrait` says its shape. Agents ask with
+`create_job(kind="codex.image")`.
+
+- It runs on the machine's ChatGPT plan, so it uses that plan's Codex allowance. It never uses an API key, and OpenAI
+  picks the model.
+- Each picture is one `codex exec` in a read-only sandbox, with the person's Codex config, rules, hooks, plugins, apps,
+  subagents, web search, image viewer and shell off. Codex's image tool can still open an image file by its path, so
+  treat a prompt as you would any request to this machine.
+
+It has no settings. Codex keeps its own (`~/.codex/config.toml`), as it does outside Pointman.
 
 ## The manifest
 
@@ -69,7 +79,8 @@ drop = ["type"]
 `[harness]` v2 (Pointman release 20) says what a node needs: its programs, how its runs talk (`protocol`), how a
 node installs it, how it signs in, how MCP servers reach it, and its vendor's API keys, which never reach a run.
 Codex CLI is built into the node as code, and this manifest has to say what that code does: a test in Pointman
-checks they agree. A harness still stands alone: no `[run]`, behaviour, files, links, rules or settings. The
+checks they agree. A harness still stands alone: no `[run]`, behaviour, files, links, rules or settings. Its
+command is done by the node (`makes`), so it needs none. The
 format is in Pointman's docs/dev/extensions.md.
 
 ## Releasing

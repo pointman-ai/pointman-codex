@@ -6,8 +6,8 @@
 [extension]
 id = "codex"
 name = "Codex CLI"
-version = "0.4.0"
-node = ">=0.6.5,<1"           # [harness.sign_in] device: older nodes refuse it
+version = "0.5.0"
+node = ">=0.6.7,<1"           # codex.image's `makes`: older nodes can't
 publisher = "aurelio"
 summary = "OpenAI's coding agent: agents spawned as codex run on it."
 
@@ -35,3 +35,24 @@ file = "config.toml"
 key = "mcp_servers"
 rename = { headers = "http_headers" }
 drop = ["type"]
+
+# `/codex image a fox asleep in snow`: its node runs Codex with everything but its image tool off, on the machine's
+# ChatGPT plan, and posts the picture on the answer (Pointman's node/src/extensions/codex_image.rs)
+[[commands]]
+kind = "codex.image"
+title = "Make or edit an image (prompt, file?, shape?)"
+slash = "image"
+summary = "Draw a prompt, or edit an image you give, on this machine's ChatGPT plan"
+makes = "image"
+cancellable = true
+outputs = ["image"]
+
+[commands.params]
+type = "object"
+required = ["prompt"]
+additionalProperties = false
+
+[commands.params.properties]
+prompt = { type = "string", format = "pointman-words", minLength = 1, maxLength = 8000, description = "What to draw, or with a file, what to change in it" }
+file = { type = "string", description = "An image to edit: a board file (pointman://asset/<id>)" }
+shape = { type = "string", enum = ["auto", "square", "landscape", "portrait"], description = "auto when left out" }
